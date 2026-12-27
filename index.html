@@ -137,8 +137,10 @@
 <style>
   #screen { background: #fff !important; border: 2px solid #dee2e6; transition: transform .15s; }
   .pop { transform: scale(1.12); } .stat-value { transition: transform .2s; }
+  .app-logo { display: flex; justify-content: center; margin-bottom: 6px; }
 </style>
 <script>
+  document.querySelector(".card").insertAdjacentHTML("afterbegin", '<div class="app-logo"><svg width="48" height="48" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="#ff66a3" stroke="#18181b" stroke-width="8"/><path d="M50 30v40M30 50h40" stroke="#18181b" stroke-width="11" stroke-linecap="round"/></svg></div>');
   const _sh = show, _ca = calc; let lastSum = 0, lastB = 0, lastR = 0;
   show = () => { _sh(); const s = document.getElementById("screen"); s.style.color = cur ? "#111" : "#adb5bd"; s.classList.add("pop"); setTimeout(() => s.classList.remove("pop"), 120); };
   calc = () => { _ca(); const sum = nums.reduce((a, b) => a + b, 0), t0 = performance.now(), el = document.getElementById("totalSum"), b = +document.getElementById("bagCount").textContent, r = +document.getElementById("rollCount").textContent; if (b !== lastB) { const be = document.getElementById("bagCount"); be.classList.add("pop"); setTimeout(() => be.classList.remove("pop"), 200); } if (r !== lastR) { const re = document.getElementById("rollCount"); re.classList.add("pop"); setTimeout(() => re.classList.remove("pop"), 200); } lastB = b; lastR = r; requestAnimationFrame(function step(t) { const p = Math.min((t - t0) / 300, 1); el.textContent = (lastSum + (sum - lastSum) * p).toLocaleString(undefined, { maximumFractionDigits: 2 }); p < 1 ? requestAnimationFrame(step) : lastSum = sum; }); };
