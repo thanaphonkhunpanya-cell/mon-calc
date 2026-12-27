@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="เครื่องคิดเลขของม่อนสุดหล่อ">
+  <title>เครื่องคิดเลขของม่อนสุดหล่อ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d6efd'/%3E%3Crect x='42' y='20' width='16' height='60' rx='8' fill='white'/%3E%3Crect x='20' y='42' width='60' height='16' rx='8' fill='white'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d6efd'/%3E%3Crect x='42' y='20' width='16' height='60' rx='8' fill='white'/%3E%3Crect x='20' y='42' width='60' height='16' rx='8' fill='white'/%3E%3C/svg%3E">
+  <style>
+    body { font-family: sans-serif; background: #f4f6f9; display: flex; justify-content: center; padding: 12px; margin: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    .card { background: #fff; padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 380px; }
+    h2 { margin: 0 0 10px; text-align: center; color: #333; font-size: 19px; }
+    .setting { background: #eef2f7; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .setting input { width: 68px; padding: 5px; font-size: 16px; text-align: center; border: 1px solid #ccc; border-radius: 6px; font-weight: bold; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .stat-box { background: #f8f9fa; border: 1px solid #e0e0e0; padding: 8px; border-radius: 10px; text-align: center; }
+    .stat-box.full { grid-column: span 2; background: #e8f4fd; border-color: #b6d4fe; }
+    .stat-box.bag { background: #fff8e6; border-color: #ffe082; padding: 10px 8px; }
+    .stat-box.roll { background: #e8f5e9; border-color: #a5d6a7; padding: 10px 8px; }
+    .stat-label { font-size: 12px; color: #555; margin-bottom: 2px; }
+    .stat-value { font-size: 26px; font-weight: bold; color: #0d6efd; line-height: 1.1; }
+    .stat-box.bag .stat-value { color: #d97706; }
+    .stat-box.roll .stat-value { color: #198754; }
+    .stat-box.sub { background: #f8f9fa; border: 1px solid #eee; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .stat-box.sub .stat-label { font-size: 12px; color: #888; margin: 0; }
+    .stat-box.sub .stat-value { font-size: 14px; font-weight: normal; color: #666; }
+    .display { background: #212529; color: #6c757d; font-size: 30px; font-weight: bold; text-align: right; padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; min-height: 36px; letter-spacing: 1px; overflow: hidden; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .key { padding: 14px 0; font-size: 22px; font-weight: bold; border: 1px solid #dee2e6; border-radius: 10px; background: #f8f9fa; color: #212529; cursor: pointer; }
+    .key:active { background: #e2e6ea; transform: scale(0.97); }
+    .k-clear { background: #fff3cd; color: #856404; border-color: #ffeeba; font-size: 18px; }
+    .k-back { background: #f8d7da; color: #842029; border-color: #f5c2c7; font-size: 20px; }
+    .k-add { grid-column: span 2; background: #0d6efd; color: #fff; border: none; font-size: 21px; }
+    .k-add:active { background: #0b5ed7; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-undo { padding: 11px 6px; background: #ffc107; color: #000; font-size: 13px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-reset { padding: 11px 6px; background: #dc3545; color: #fff; font-size: 13px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+    .history { margin-top: 10px; font-size: 13px; color: #666; max-height: 70px; overflow-y: auto; border-top: 1px solid #eee; padding-top: 8px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>เครื่องคิดเลขของม่อนสุดหล่อ</h2>
+  <div class="setting">
+    <label for="threshold">นับเพิ่มเมื่อเลขตั้งแต่:</label>
+    <input type="number" id="threshold" value="80" onchange="calc()">
+  </div>
+  <div class="stats">
+    <div class="stat-box full">
+      <div class="stat-label">ผลบวกรวมทั้งหมด</div>
+      <div class="stat-value" id="totalSum">0</div>
+    </div>
+    <div class="stat-box bag">
+      <div class="stat-label">จำนวนถุง</div>
+      <div class="stat-value" id="bagCount">0</div>
+    </div>
+    <div class="stat-box roll">
+      <div class="stat-label">จำนวนโรล</div>
+      <div class="stat-value" id="rollCount">0</div>
+    </div>
+    <div class="stat-box sub">
+      <span class="stat-label">จำนวนครั้งที่บวก</span>
+      <span class="stat-value" id="totalCount">0</span>
+    </div>
+    <div class="stat-box sub">
+      <span class="stat-label">ถึงเกณฑ์ (<span id="targetLabel">80</span>+)</span>
+      <span class="stat-value" id="passCount">0</span>
+    </div>
+  </div>
+  <div class="display" id="screen">0</div>
+  <div class="keypad">
+    <button type="button" class="key" onclick="press('7')">7</button>
+    <button type="button" class="key" onclick="press('8')">8</button>
+    <button type="button" class="key" onclick="press('9')">9</button>
+    <button type="button" class="key" onclick="press('4')">4</button>
+    <button type="button" class="key" onclick="press('5')">5</button>
+    <button type="button" class="key" onclick="press('6')">6</button>
+    <button type="button" class="key" onclick="press('1')">1</button>
+    <button type="button" class="key" onclick="press('2')">2</button>
+    <button type="button" class="key" onclick="press('3')">3</button>
+    <button type="button" class="key k-clear" onclick="clr()">C</button>
+    <button type="button" class="key" onclick="press('0')">0</button>
+    <button type="button" class="key" onclick="press('.')">.</button>
+    <button type="button" class="key k-back" onclick="back()">←</button>
+    <button type="button" class="key k-add" onclick="add()">+ บวก</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn-undo" onclick="undo()">ย้อนกลับ (ลบตัวล่าสุด)</button>
+    <button type="button" class="btn-reset" onclick="resetAll()">รีเซ็ต (เริ่มนับใหม่)</button>
+  </div>
+  <div class="history" id="hist">รายการที่บวก: ยังไม่มีข้อมูล</div>
+</div>
+<script>
+  var nums = [];
+  var cur = "";
+  function show() {
+    var s = document.getElementById("screen");
+    s.textContent = cur === "" ? "0" : cur;
+    s.style.color = cur === "" ? "#6c757d" : "#ffffff";
+  }
+  function press(c) {
+    if (c === "." && cur.indexOf(".") !== -1) return;
+    cur = (cur === "0" && c !== ".") ? c : cur + c;
+    show();
+  }
+  function back() { cur = cur.slice(0, -1); show(); }
+  function clr() { cur = ""; show(); }
+  function add() {
+    if (cur === "" || cur === ".") return;
+    var v = parseFloat(cur);
+    if (isNaN(v)) return;
+    nums.push(v); cur = ""; show(); calc();
+  }
+  function undo() { if (nums.length) { nums.pop(); calc(); } }
+  function resetAll() { nums = []; cur = ""; show(); calc(); }
+  function calc() {
+    var t = parseFloat(document.getElementById("threshold").value) || 0;
+    document.getElementById("targetLabel").textContent = t;
+    var sum = 0, pass = 0;
+    for (var i = 0; i < nums.length; i++) {
+      sum += nums[i];
+      if (nums[i] >= t) pass++;
+    }
+    document.getElementById("totalSum").textContent = sum.toLocaleString();
+    document.getElementById("bagCount").textContent = nums.length - pass;
+    document.getElementById("rollCount").textContent = pass;
+    document.getElementById("totalCount").textContent = nums.length;
+    document.getElementById("passCount").textContent = pass;
+    document.getElementById("hist").textContent = nums.length ? "รายการที่บวก: " + nums.join(" , ") : "รายการที่บวก: ยังไม่มีข้อมูล";
+  }
+</script>
+</body>
+</html>
