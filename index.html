@@ -140,9 +140,12 @@
   .app-logo { display: flex; justify-content: center; margin-bottom: 6px; }
 </style>
 <script>
-  document.querySelector(".card").insertAdjacentHTML("afterbegin", '<div class="app-logo"><svg width="48" height="48" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="#ff66a3" stroke="#18181b" stroke-width="8"/><path d="M50 30v40M30 50h40" stroke="#18181b" stroke-width="11" stroke-linecap="round"/></svg></div>');
-  const _sh = show, _ca = calc; let lastSum = 0, lastB = 0, lastR = 0;
-  show = () => { _sh(); const s = document.getElementById("screen"); s.style.color = cur ? "#111" : "#adb5bd"; s.classList.add("pop"); setTimeout(() => s.classList.remove("pop"), 120); };
-  calc = () => { _ca(); const sum = nums.reduce((a, b) => a + b, 0), t0 = performance.now(), el = document.getElementById("totalSum"), b = +document.getElementById("bagCount").textContent, r = +document.getElementById("rollCount").textContent; if (b !== lastB) { const be = document.getElementById("bagCount"); be.classList.add("pop"); setTimeout(() => be.classList.remove("pop"), 200); } if (r !== lastR) { const re = document.getElementById("rollCount"); re.classList.add("pop"); setTimeout(() => re.classList.remove("pop"), 200); } lastB = b; lastR = r; requestAnimationFrame(function step(t) { const p = Math.min((t - t0) / 300, 1); el.textContent = (lastSum + (sum - lastSum) * p).toLocaleString(undefined, { maximumFractionDigits: 2 }); p < 1 ? requestAnimationFrame(step) : lastSum = sum; }); };
+  <style>
+  #splash { position: fixed; inset: 0; background: #fff0f6; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+</style>
+<script>
+  document.body.insertAdjacentHTML("afterbegin", '<div id="splash"><svg width="88" height="88" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="#ff66a3" stroke="#18181b" stroke-width="8"/><path d="M50 30v40M30 50h40" stroke="#18181b" stroke-width="11" stroke-linecap="round"/></svg><h3 style="margin-top:16px;color:#18181b;font-family:sans-serif">เครื่องคิดเลขของม่อนสุดหล่อ</h3></div>');
+  setTimeout(() => { const sp = document.getElementById("splash"); sp.classList.add("hide"); setTimeout(() => sp.remove(), 500); }, 1400);
 </script>
 
