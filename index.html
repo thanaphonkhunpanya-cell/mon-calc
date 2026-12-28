@@ -54,13 +54,20 @@
   }
   .card {
     background: #ffffff;
-    padding: 18px;
+    padding: 16px 18px 18px;
     border-radius: 20px;
     border: 1px solid rgba(216, 180, 254, 0.55);
     box-shadow: 0 10px 30px rgba(124, 58, 237, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
     width: 100%;
     max-width: 380px;
     animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 2px;
+    min-height: 28px;
   }
   .app-logo {
     display: flex;
@@ -78,7 +85,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
     margin-bottom: 10px;
   }
   h2 {
@@ -88,17 +94,34 @@
     font-size: 19px;
   }
   .sound-btn {
-    position: absolute;
-    right: 0;
     background: #f3e8ff;
     border: 1px solid #d8b4fe;
     border-radius: 10px;
-    padding: 5px 8px;
-    font-size: 15px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4c1d95;
     cursor: pointer;
-    line-height: 1;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    touch-action: manipulation;
     box-shadow: 0 2px 6px rgba(124, 58, 237, 0.08);
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .sound-btn:hover {
+    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.18);
+  }
+  .sound-btn:active {
+    transform: scale(0.94);
+    box-shadow: 0 1px 3px rgba(124, 58, 237, 0.06);
+  }
+  .sound-btn.off {
+    opacity: 0.65;
+    background: #eceaf3;
+    border-color: #cfc9de;
+    color: #5b556b;
   }
   .sound-btn:hover {
     box-shadow: 0 4px 10px rgba(168, 85, 247, 0.18);
@@ -351,6 +374,14 @@
 </head>
 <body>
 <div class="card">
+  <!-- Top Action Row -->
+  <div class="top-bar">
+    <button type="button" id="soundToggle" class="sound-btn" aria-pressed="true" aria-label="สลับเปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">
+      <span id="soundIcon" aria-hidden="true">🔊</span>
+      <span id="soundLabel">เสียงเปิด</span>
+    </button>
+  </div>
+
   <!-- Premium Gradient Squircle SVG App Logo -->
   <div class="app-logo">
     <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true">
@@ -377,7 +408,6 @@
 
   <div class="header-row">
     <h2>เครื่องคิดเลขของม่อนสุดหล่อ</h2>
-    <button type="button" id="soundToggle" class="sound-btn" onclick="toggleSound()" title="เปิด/ปิดเสียง">🔊</button>
   </div>
 
   <!-- Threshold Setting -->
@@ -450,16 +480,78 @@
   let animId = null;
 
   // Web Audio API setup for offline synthesized button sounds
+  const SOUND_STORAGE_KEY = "mon_calc_sound_enabled";
   let audioCtx = null;
-  let soundEnabled = true;
+  let soundEnabled = loadSoundPreference();
+
+  function loadSoundPreference() {
+    try {
+      const saved = window.localStorage.getItem(SOUND_STORAGE_KEY);
+      if (saved === null) return true;
+      return saved === "true";
+    } catch (err) {
+      return true;
+    }
+  }
+
+  function saveSoundPreference(enabled) {
+    try {
+      window.localStorage.setItem(SOUND_STORAGE_KEY, String(enabled));
+    } catch (err) {
+      // Ignore storage errors in restricted/private browsing modes
+    }
+  }
+
+  function updateSoundUI() {
+    const btn = document.getElementById("soundToggle");
+    const icon = document.getElementById("soundIcon");
+    const label = document.getElementById("soundLabel");
+    if (!btn) return;
+    btn.classList.toggle("off", !soundEnabled);
+    btn.setAttribute("aria-pressed", String(soundEnabled));
+    btn.setAttribute("title", soundEnabled ? "คลิกเพื่อปิดเสียง" : "คลิกเพื่อเปิดเสียง");
+    if (icon) icon.textContent = soundEnabled ? "🔊" : "🔇";
+    if (label) label.textContent = soundEnabled ? "เสียงเปิด" : "ปิดเสียง";
+  }
+
+  function stopAudioContext() {
+    if (!audioCtx) return;
+    try {
+      if (audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
+    } catch (err) {
+      // Ignore suspend errors
+    }
+  }
+
+  function toggleSound(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    soundEnabled = !soundEnabled;
+    saveSoundPreference(soundEnabled);
+    updateSoundUI();
+
+    if (!soundEnabled) {
+      stopAudioContext();
+      return;
+    }
+    const ctx = getAudioCtx();
+    if (ctx) {
+      playTone(660, 0.08, "sine", 0.045, 0);
+    }
+  }
 
   function getAudioCtx() {
+    if (!soundEnabled) return null;
     if (!audioCtx) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (AudioContext) audioCtx = new AudioContext();
     }
     if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
+      audioCtx.resume().catch(() => {});
     }
     return audioCtx;
   }
@@ -482,114 +574,132 @@
     osc.stop(now + duration + 0.025);
   }
 
+  function playClick() {
+    if (!soundEnabled) return;
+    playTone(760, 0.05, "sine", 0.04);
+  }
+
+  function playAdd() {
+    if (!soundEnabled) return;
+    playTone(523.25, 0.09, "sine", 0.055, 0);
+    playTone(659.25, 0.16, "sine", 0.055, 0.055);
+  }
+
+  function playClear() {
+    if (!soundEnabled) return;
+    playTone(290, 0.065, "triangle", 0.045);
+  }
+
+  function playReset() {
+    if (!soundEnabled) return;
+    playTone(260, 0.085, "triangle", 0.05, 0);
+    playTone(195, 0.13, "triangle", 0.045, 0.075);
+  }
+
   function playSound(kind) {
     if (!soundEnabled) return;
     if (kind === "key") {
-      playTone(760, 0.05, "sine", 0.04);
+      playClick();
     } else if (kind === "add") {
-      playTone(523.25, 0.09, "sine", 0.055, 0);
-      playTone(659.25, 0.16, "sine", 0.055, 0.055);
+      playAdd();
     } else if (kind === "back") {
-      playTone(290, 0.065, "triangle", 0.045);
+      playClear();
     } else if (kind === "reset") {
-      playTone(260, 0.085, "triangle", 0.05, 0);
-      playTone(195, 0.13, "triangle", 0.045, 0.075);
-    }
-  }
-  // Trigger minimalist bump and box elevation on the stat that changed
-  function bumpStat(valueEl) {
-    const boxEl = valueEl.closest(".stat-box");
-    valueEl.classList.remove("bump");
-    void valueEl.offsetWidth;
-    valueEl.classList.add("bump");
-    if (boxEl) {
-      boxEl.classList.remove("elevate");
-      void boxEl.offsetWidth;
-      boxEl.classList.add("elevate");
-      setTimeout(() => boxEl.classList.remove("elevate"), 280);
+      playReset();
     }
   }
 
-  // Trigger soft lavender glow pulse on screen when a number is added
-  function glowDisplay() {
-    const s = document.getElementById("screen");
-    s.classList.remove("added-glow");
-    void s.offsetWidth;
-    s.classList.add("added-glow");
-  }
+  (function initSoundControl() {
+    const soundBtn = document.getElementById("soundToggle");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", toggleSound, { passive: false });
+      soundBtn.addEventListener("touchend", function (e) {
+        e.preventDefault();
+        toggleSound(e);
+      }, { passive: false });
+    }
+    updateSoundUI();
+  })();
 
-  // Update the calculator screen with subtle scale/opacity feedback
-  function show() {
-    const s = document.getElementById("screen");
-    s.textContent = cur === "" ? "0" : cur;
-    s.style.color = cur === "" ? "#adb5bd" : "#111";
-    s.classList.remove("pop");
-    void s.offsetWidth;
-    s.classList.add("pop");
-    setTimeout(() => s.classList.remove("pop"), 140);
-  }
-
-  // Trigger pop animation reliably on any element
-  function popEl(el, ms = 200) {
+  // Minimal premium animation helpers
+  function popEl(el, ms = 180) {
+    if (!el) return;
     el.classList.remove("pop");
     void el.offsetWidth;
     el.classList.add("pop");
     setTimeout(() => el.classList.remove("pop"), ms);
   }
 
-  // Update the calculator screen with pop animation
+  function bumpStat(el) {
+    if (!el) return;
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+    const box = el.closest(".stat-box");
+    if (box) {
+      box.classList.add("elevate");
+      setTimeout(() => box.classList.remove("elevate"), 320);
+    }
+    setTimeout(() => el.classList.remove("bump"), 340);
+  }
+
+  function glowDisplay() {
+    const s = document.getElementById("screen");
+    if (!s) return;
+    s.classList.remove("added-glow");
+    void s.offsetWidth;
+    s.classList.add("added-glow");
+    setTimeout(() => s.classList.remove("added-glow"), 560);
+  }
+
   function show() {
     const s = document.getElementById("screen");
+    if (!s) return;
     s.textContent = cur === "" ? "0" : cur;
     s.style.color = cur === "" ? "#adb5bd" : "#111";
-    popEl(s, 120);
+    popEl(s, 140);
   }
 
-  // Handle keypad digit and decimal input
   function press(c) {
     if (c === "." && cur.includes(".")) return;
-    playSound("key");
     cur = (cur === "0" && c !== ".") ? c : cur + c;
+    playSound("key");
     show();
   }
 
-  // Delete the last character
   function back() {
-    playSound("back");
+    if (!cur.length) return;
     cur = cur.slice(0, -1);
-    show();
-  }
-
-  // Clear the current input
-  function clr() {
     playSound("back");
-    cur = "";
     show();
   }
 
-  // Add current number to the list and recalculate
+  function clr() {
+    cur = "";
+    playSound("back");
+    show();
+  }
+
   function add() {
     if (cur === "" || cur === ".") return;
     const v = parseFloat(cur);
     if (Number.isNaN(v)) return;
-    playSound("add");
     nums.push(v);
     cur = "";
+    playSound("add");
     show();
     glowDisplay();
     calc();
   }
 
-  // Remove the most recently added number
   function undo() {
     if (nums.length) {
-      playSound("back");
       nums.pop();
+      playSound("back");
       calc();
     }
   }
 
-  // Reset all data and counters
   function resetAll() {
     playSound("reset");
     nums.length = 0;
@@ -648,6 +758,23 @@
       }
     }
     animId = requestAnimationFrame(step);
+  }
+
+  // Ensure initial display and keypad listeners are wired cleanly after DOM is ready
+  function initCalculator() {
+    show();
+    calc();
+    const thresholdInput = document.getElementById("threshold");
+    if (thresholdInput) {
+      thresholdInput.addEventListener("input", calc);
+      thresholdInput.addEventListener("change", calc);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCalculator, { once: true });
+  } else {
+    initCalculator();
   }
 </script>
 </body>
