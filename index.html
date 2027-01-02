@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,774 +7,1280 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="เครื่องคิดเลขของม่อนสุดหล่อ">
 <title>เครื่องคิดเลขของม่อนสุดหล่อ</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='52%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%23fb923c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='3' stdDeviation='3' flood-color='%234c1d95' flood-opacity='0.35'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='4' y='4' width='92' height='92' rx='26' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='88' height='88' rx='24' fill='none' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='2.5'/%3E%3Cpath d='M30 8h40c13 0 22 9 22 22v10C72 52 28 52 8 40V30C8 17 17 8 30 8z' fill='url(%23gl)'/%3E%3Cpath d='M50 28v44M28 50h44' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' filter='url(%23s)'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='52%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%23fb923c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gl' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='3' stdDeviation='3' flood-color='%234c1d95' flood-opacity='0.35'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='4' y='4' width='92' height='92' rx='26' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='88' height='88' rx='24' fill='none' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='2.5'/%3E%3Cpath d='M30 8h40c13 0 22 9 22 22v10C72 52 28 52 8 40V30C8 17 17 8 30 8z' fill='url(%23gl)'/%3E%3Cpath d='M50 28v44M28 50h44' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' filter='url(%23s)'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff66a3'/%3E%3Cstop offset='50%25' stop-color='%23ff8e53'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Crect x='42' y='24' width='16' height='52' rx='8' fill='white'/%3E%3Crect x='24' y='42' width='52' height='16' rx='8' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff66a3'/%3E%3Cstop offset='50%25' stop-color='%23ff8e53'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Crect x='42' y='24' width='16' height='52' rx='8' fill='white'/%3E%3Crect x='24' y='42' width='52' height='16' rx='8' fill='white'/%3E%3C/svg%3E">
 <style>
-  @keyframes cardEntrance {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.985);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f3ff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 12px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s ease;
+}
+button, input { touch-action: manipulation; }
+.card {
+  background: #ffffff;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 440px;
+  animation: cardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.3s ease;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  min-height: 30px;
+}
+.btn-back-menu {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-back-menu:active { transform: scale(0.94); background: #e9d5ff; }
+.btn-sound {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn-sound:active { transform: scale(0.94); }
+.btn-sound.muted { background: #f4f4f5; color: #71717a; border-color: #e4e4e7; }
+.app-logo { display: flex; justify-content: center; margin-bottom: 8px; }
+.app-logo svg { filter: drop-shadow(0 6px 12px rgba(236, 72, 153, 0.25)); }
+h2 {
+  margin: 0 0 6px;
+  text-align: center;
+  color: #1f1b2e;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* หน้าเลือกโหมดแบบมินิมอล กระชับ เข้มขึ้น มีเงา */
+#menuView .subtitle {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: #6b7280;
+}
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.menu-card {
+  width: 100%;
+  max-width: 270px;
+  text-align: center;
+  background: #5b21b6;
+  border: 1px solid #4c1d95;
+  border-radius: 18px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.24), 0 2px 5px rgba(15, 23, 42, 0.12);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.16s ease,
+              box-shadow 0.16s ease;
+}
+.menu-card:hover {
+  background: #4c1d95;
+  box-shadow: 0 10px 22px rgba(76, 29, 149, 0.3), 0 3px 6px rgba(15, 23, 42, 0.14);
+}
+.menu-card.bag-card {
+  background: #0369a1;
+  border-color: #075985;
+  box-shadow: 0 8px 18px rgba(3, 105, 161, 0.24), 0 2px 5px rgba(15, 23, 42, 0.12);
+}
+.menu-card.bag-card:hover {
+  background: #075985;
+  box-shadow: 0 10px 22px rgba(7, 89, 133, 0.3), 0 3px 6px rgba(15, 23, 42, 0.14);
+}
+.menu-card.saved-card {
+  background: #334155;
+  border-color: #1e293b;
+  box-shadow: 0 8px 18px rgba(51, 65, 85, 0.24), 0 2px 5px rgba(15, 23, 42, 0.12);
+}
+.menu-card.saved-card:hover {
+  background: #1e293b;
+  box-shadow: 0 10px 22px rgba(30, 41, 59, 0.3), 0 3px 6px rgba(15, 23, 42, 0.14);
+}
+.menu-card:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+.menu-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.mode-badge {
+  display: inline-block;
+  margin: 0 auto 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #f3e8ff;
+  color: #6b21a8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.mode-badge.saved { background: #f1f5f9; color: #334155; }
+.badge-wrap { text-align: center; }
+.hidden { display: none !important; }
+.view-enter { animation: viewFade 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.setting {
+  background: #f3e8ff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #4c1d95;
+  font-weight: 500;
+}
+.setting input {
+  width: 68px; padding: 5px; font-size: 16px; text-align: center;
+  border: 1.5px solid #d8b4fe; border-radius: 8px;
+  font-weight: bold; color: #5b21b6; background: #fff; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.setting input:focus { border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.stat-box { background: #faf5ff; border: 1px solid #e9d5ff; padding: 8px; border-radius: 12px; text-align: center; }
+.stat-box.full {
+  grid-column: span 2;
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+  overflow: hidden;
+  position: relative;
+}
+.stat-box.bag { background: #faf5ff; border-color: #e9d5ff; padding: 10px 8px; }
+.stat-box.roll { background: #ede9fe; border-color: #c4b5fd; padding: 10px 8px; }
+.stat-label { font-size: 12px; color: #5b21b6; margin-bottom: 2px; }
+.stat-value {
+  font-size: 26px; font-weight: bold; color: #7e22ce; line-height: 1.15;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+}
+.stat-value.slide-down {
+  animation: sumSlideDown 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes sumSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.96);
+    filter: blur(2px);
   }
-  @keyframes displayGlow {
-    0% {
-      border-color: #a855f7;
-      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.22);
-    }
-    100% {
-      border-color: #d8b4fe;
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
-    }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.02);
+    filter: blur(0);
   }
-  @keyframes statBump {
-    0% {
-      transform: scale(1);
-    }
-    40% {
-      transform: scale(1.06);
-    }
-    100% {
-      transform: scale(1);
-    }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
-  body {
-    font-family: sans-serif;
-    background: #f5f3ff;
-    display: flex;
-    justify-content: center;
-    padding: 12px;
-    margin: 0;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
+}
+.stat-box.bag .stat-value { color: #9333ea; }
+.stat-box.roll .stat-value { color: #5b21b6; }
+.stat-box.sub {
+  background: #f8f7ff; border: 1px solid #ede9fe; padding: 4px 8px; border-radius: 9px;
+  display: flex; justify-content: space-between; align-items: center; min-width: 0;
+}
+.stat-box.sub.compact { flex: 0 0 auto; gap: 5px; }
+.stat-box.sub.compact .stat-label { font-size: 11px; color: #6b7280; margin: 0; white-space: nowrap; }
+.stat-box.sub.compact .stat-value { font-size: 12px; font-weight: 700; color: #5b21b6; }
+.stat-box.sub.expr-box {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  background: #ffffff;
+  border-color: #e9d5ff;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #d8b4fe transparent;
+  padding: 5px 8px;
+}
+.stat-box.sub.expr-box::-webkit-scrollbar { height: 4px; }
+.stat-box.sub.expr-box::-webkit-scrollbar-thumb { background: #d8b4fe; border-radius: 999px; }
+.expr-stream {
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4c1d95;
+  letter-spacing: -0.2px;
+}
+.expr-op {
+  color: #9ca3af;
+  padding: 0 1px;
+  font-weight: 500;
+}
+.expr-item {
+  padding: 0 1px;
+  border-radius: 4px;
+}
+.expr-item.latest {
+  background: #ede9fe;
+  color: #5b21b6;
+  font-weight: 700;
+  padding: 0 3px;
+  animation: latestPop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes latestPop {
+  0% {
+    background: #c4b5fd;
+    transform: translateY(-6px) scale(1.14);
   }
-  .card {
-    background: #ffffff;
-    padding: 16px 18px 18px;
-    border-radius: 20px;
-    border: 1px solid rgba(216, 180, 254, 0.55);
-    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
-    width: 100%;
-    max-width: 380px;
-    animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .top-bar {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin-bottom: 2px;
-    min-height: 28px;
-  }
-  .app-logo {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .app-logo svg {
-    filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.24));
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .app-logo svg:hover {
-    transform: translateY(-2px) scale(1.03);
-  }
-  .header-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
-  }
-  h2 {
-    margin: 0;
-    text-align: center;
-    color: #2e1065;
-    font-size: 19px;
-  }
-  .sound-btn {
-    background: #f3e8ff;
-    border: 1px solid #d8b4fe;
-    border-radius: 10px;
-    padding: 5px 9px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #4c1d95;
-    cursor: pointer;
-    line-height: 1.1;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    touch-action: manipulation;
-    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.08);
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-  .sound-btn:hover {
-    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.18);
-  }
-  .sound-btn:active {
-    transform: scale(0.94);
-    box-shadow: 0 1px 3px rgba(124, 58, 237, 0.06);
-  }
-  .sound-btn.off {
-    opacity: 0.65;
-    background: #eceaf3;
-    border-color: #cfc9de;
-    color: #5b556b;
-  }
-  .sound-btn:hover {
-    box-shadow: 0 4px 10px rgba(168, 85, 247, 0.18);
-  }
-  .sound-btn:active {
-    transform: scale(0.94);
-    box-shadow: 0 1px 3px rgba(124, 58, 237, 0.06);
-  }
-  .sound-btn.off {
-    opacity: 0.55;
-    background: #f3f4f6;
-    border-color: #d1d5db;
-  }
-  .setting {
-    background: #f3e8ff;
-    border: 1px solid rgba(216, 180, 254, 0.6);
-    padding: 8px 12px;
-    border-radius: 12px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 14px;
-  }
-  .setting input {
-    width: 68px;
-    padding: 5px;
-    font-size: 16px;
-    text-align: center;
-    border: 1px solid #d8b4fe;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    outline: none;
-  }
-  .setting input:focus {
-    border-color: #a855f7;
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .stat-box {
-    background: #f8f9fa;
-    border: 1px solid rgba(216, 180, 254, 0.5);
-    padding: 8px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.04);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-  }
-  .stat-box.elevate {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.12);
-  }
-  .stat-box.full {
-    grid-column: span 2;
-    background: #f3e8ff;
-    border-color: #d8b4fe;
-  }
-  .stat-box.bag {
-    background: #faf5ff;
-    border-color: #e9d5ff;
-    padding: 10px 8px;
-  }
-  .stat-box.roll {
+  100% {
     background: #ede9fe;
-    border-color: #c4b5fd;
-    padding: 10px 8px;
+    transform: translateY(0) scale(1);
   }
-  .stat-label {
-    font-size: 12px;
-    color: #555;
-    margin-bottom: 2px;
-  }
-  .stat-value {
-    font-size: 26px;
-    font-weight: bold;
-    color: #7e22ce;
-    line-height: 1.1;
-    display: inline-block;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .stat-value.bump {
-    animation: statBump 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .stat-box.bag .stat-value {
-    color: #9333ea;
-  }
-  .stat-box.roll .stat-value {
-    color: #5b21b6;
-  }
-  .stat-box.sub {
-    background: #f8f9fa;
-    border: 1px solid #eee;
-    padding: 5px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: none;
-  }
-  .stat-box.sub .stat-label {
-    font-size: 12px;
-    color: #888;
-    margin: 0;
-  }
-  .stat-box.sub .stat-value {
-    font-size: 14px;
-    font-weight: normal;
-    color: #666;
-  }
-  .display {
-    background: #ffffff;
-    color: #adb5bd;
-    border: 1.5px solid #d8b4fe;
-    font-size: 30px;
-    font-weight: bold;
-    text-align: right;
-    padding: 12px 14px;
-    border-radius: 14px;
-    margin-bottom: 10px;
-    min-height: 36px;
-    letter-spacing: 1px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, color 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .display.pop {
-    transform: scale(1.03);
-    opacity: 0.92;
-  }
-  .display.added-glow {
-    animation: displayGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-    background: #e9d5ff;
-    padding: 10px;
-    border-radius: 14px;
-    border: 1px solid rgba(216, 180, 254, 0.7);
-  }
-  .key {
-    padding: 14px 0;
-    font-size: 22px;
-    font-weight: bold;
-    border: 1px solid rgba(216, 180, 254, 0.85);
-    border-radius: 12px;
-    background: #ffffff;
-    color: #2e1065;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.07);
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
-  }
-  .key:hover {
-    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
-    background: #faf5ff;
-  }
-  .key:active {
-    background: #ede9fe;
-    transform: scale(0.96);
-    box-shadow: 0 1px 2px rgba(124, 58, 237, 0.08);
-  }
-  .k-clear {
-    background: #f3e8ff;
-    color: #6b21a8;
-    border-color: #d8b4fe;
-    font-size: 18px;
-  }
-  .k-clear:hover {
-    background: #ede9fe;
-  }
-  .k-back {
-    background: #ede9fe;
-    color: #5b21b6;
-    border-color: #c4b5fd;
-    font-size: 20px;
-  }
-  .k-back:hover {
-    background: #e9d5ff;
-  }
-  .k-add {
-    grid-column: span 2;
-    background: #7c3aed;
-    color: #fff;
-    border: none;
-    font-size: 21px;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.26);
-  }
-  .k-add:hover {
-    background: #702be2;
-    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.34);
-  }
-  .k-add:active {
-    background: #6d28d9;
-    transform: scale(0.96);
-    box-shadow: 0 2px 5px rgba(124, 58, 237, 0.2);
-  }
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .btn-undo, .btn-reset {
-    padding: 11px 6px;
-    font-size: 13px;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease;
-  }
-  .btn-undo {
-    background: #ddd6fe;
-    color: #4c1d95;
-  }
-  .btn-undo:hover {
-    background: #d3c6fd;
-    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.16);
-  }
-  .btn-reset {
-    background: #dc3545;
-    color: #fff;
-  }
-  .btn-reset:hover {
-    background: #cb2d3c;
-    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.25);
-  }
-  .btn-undo:active, .btn-reset:active {
-    transform: scale(0.96);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  }
-  .history {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #6b7280;
-    max-height: 70px;
-    overflow-y: auto;
-    border-top: 1px solid #f0ebfa;
-    padding-top: 8px;
-    line-height: 1.4;
-  }
+}
+.expr-text.empty { color: #9ca3af; font-family: inherit; font-weight: 400; font-size: 12px; }
+.stats-sub-row {
+  grid-column: span 2;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+.display {
+  background: #ffffff; color: #adb5bd; border: 2px solid #e9d5ff;
+  font-size: 30px; font-weight: bold; text-align: right;
+  padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
+  min-height: 36px; letter-spacing: 1px; overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.display.glow { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.18); }
+.pop { transform: scale(1.08); }
+.keypad {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-bottom: 10px; background: #e9d5ff; padding: 10px; border-radius: 14px;
+}
+.key {
+  padding: 14px 0; font-size: 22px; font-weight: bold; border: none; border-radius: 11px;
+  background: #ffffff; color: #2e1065; cursor: pointer;
+  box-shadow: 0 2px 4px rgba(91, 33, 182, 0.08);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, background 0.12s ease;
+}
+.key:active { background: #f5f3ff; transform: scale(0.95); box-shadow: 0 1px 2px rgba(91, 33, 182, 0.06); }
+.k-clear { background: #f3e8ff; color: #6b21a8; font-size: 18px; }
+.k-back { background: #ede9fe; color: #5b21b6; font-size: 20px; }
+.k-add {
+  grid-column: span 2; background: #7c3aed; color: #fff; font-size: 21px;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28);
+}
+.k-add:active { background: #6d28d9; }
+.actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.actions.no-save { grid-template-columns: 1fr 1fr; }
+.btn-save {
+  padding: 11px 4px; background: #16a34a; color: #fff; font-size: 12px; font-weight: bold;
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn-save:active { transform: scale(0.96); background: #15803d; }
+.btn-undo {
+  padding: 11px 4px; background: #ddd6fe; color: #4c1d95; font-size: 12px; font-weight: bold;
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn-undo:active { transform: scale(0.96); background: #c4b5fd; }
+.btn-reset {
+  padding: 11px 4px; background: #dc3545; color: #fff; font-size: 12px; font-weight: bold;
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn-reset:active { transform: scale(0.96); background: #bb2d3b; }
+
+.lock-row { margin-top: 8px; }
+.btn-lock {
+  width: 100%;
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn-lock:active { transform: scale(0.98); }
+.btn-lock.locked {
+  background: #ede9fe;
+  border-color: #7c3aed;
+  color: #4c1d95;
+  box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.28);
+}
+
+/* ===========================
+   ตารางข้อมูลที่บันทึก (17 ช่อง x 4 ครั้ง)
+   =========================== */
+.table-wrap {
+  max-height: 440px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+table.slots-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  min-width: 390px;
+}
+table.slots-table th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  padding: 7px 4px;
+  border-bottom: 1px solid #cbd5e1;
+  text-align: center;
+  z-index: 1;
+}
+table.slots-table td {
+  padding: 7px 4px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: center;
+  vertical-align: top;
+  color: #1e293b;
+}
+table.slots-table tr.empty-row td { color: #94a3b8; vertical-align: middle; }
+table.slots-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 8px 4px;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: none;
+  z-index: 1;
+}
+.entries-cell {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.entry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.entry-del {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.entry-del:hover { color: #991b1b; }
+.btn-del {
+  border: none;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.saved-footer-actions { margin-top: 10px; }
+.btn-reset-all-slots {
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 12px;
+  background: #dc3545;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.btn-reset-all-slots:active { transform: scale(0.98); background: #bb2d3b; }
+
+/* โมดอลเลือกช่องบันทึก */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 50;
+}
+.modal-card {
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 390px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+}
+.modal-title { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+.modal-sub { font-size: 12px; color: #64748b; margin: 0 0 12px; }
+.slot-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-height: 270px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+.slot-pick-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 7px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+.slot-pick-btn:active { transform: scale(0.95); }
+.slot-pick-btn.partial { background: #f0fdf4; border-color: #86efac; }
+.slot-pick-btn.full { background: #f1f5f9; border-color: #94a3b8; opacity: 0.7; }
+.slot-pick-num { font-size: 11px; font-weight: 700; color: #0f172a; }
+.slot-pick-info { font-size: 10px; color: #64748b; margin-top: 2px; }
+.modal-close {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===========================
+   ธีมสีฟ้า สำหรับงานปิดถุง
+   =========================== */
+body.theme-bag { background: #f0f9ff; }
+body.theme-bag .card { box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04); }
+body.theme-bag .btn-back-menu,
+body.theme-bag .btn-lock:not(.locked),
+body.theme-bag .btn-sound:not(.muted) { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+body.theme-bag .btn-back-menu:active { background: #bae6fd; }
+body.theme-bag .btn-lock.locked {
+  background: #bae6fd;
+  border-color: #0284c7;
+  color: #0c4a6e;
+  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.3);
+}
+body.theme-bag .mode-badge { background: #e0f2fe; color: #0369a1; }
+body.theme-bag .setting { background: #e0f2fe; color: #0c4a6e; }
+body.theme-bag .setting input { border-color: #7dd3fc; color: #0369a1; }
+body.theme-bag .setting input:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+body.theme-bag .stat-box { background: #f0f9ff; border-color: #bae6fd; }
+body.theme-bag .stat-box.full { background: #e0f2fe; border-color: #7dd3fc; }
+body.theme-bag .stat-box.bag { background: #f0f9ff; border-color: #bae6fd; }
+body.theme-bag .stat-box.roll { background: #e0f2fe; border-color: #7dd3fc; }
+body.theme-bag .stat-label { color: #0369a1; }
+body.theme-bag .stat-value { color: #0284c7; }
+body.theme-bag .stat-box.bag .stat-value { color: #0284c7; }
+body.theme-bag .stat-box.roll .stat-value { color: #0369a1; }
+body.theme-bag .stat-box.sub { background: #f8fcff; border-color: #e0f2fe; }
+body.theme-bag .stat-box.sub.compact .stat-value { color: #0369a1; }
+body.theme-bag .stat-box.sub.expr-box {
+  background: #ffffff;
+  border-color: #bae6fd;
+  scrollbar-color: #7dd3fc transparent;
+}
+body.theme-bag .stat-box.sub.expr-box::-webkit-scrollbar-thumb { background: #7dd3fc; }
+body.theme-bag .expr-stream { color: #0c4a6e; }
+body.theme-bag .expr-item.latest { background: #e0f2fe; color: #0369a1; }
+body.theme-bag .display { border-color: #bae6fd; }
+body.theme-bag .display.glow { border-color: #0ea5e9; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18); }
+body.theme-bag .keypad { background: #bae6fd; }
+body.theme-bag .key { color: #0c4a6e; box-shadow: 0 2px 4px rgba(3, 105, 161, 0.08); }
+body.theme-bag .key:active { background: #f0f9ff; }
+body.theme-bag .k-clear { background: #e0f2fe; color: #0369a1; }
+body.theme-bag .k-back { background: #dbeafe; color: #1d4ed8; }
+body.theme-bag .k-add { grid-column: span 2; background: #0284c7; color: #fff; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28); }
+body.theme-bag .k-add:active { background: #0369a1; }
+body.theme-bag .btn-undo { background: #bae6fd; color: #0c4a6e; }
+body.theme-bag .btn-undo:active { background: #7dd3fc; }
 </style>
 </head>
 <body>
 <div class="card">
-  <!-- Top Action Row -->
   <div class="top-bar">
-    <button type="button" id="soundToggle" class="sound-btn" aria-pressed="true" aria-label="สลับเปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">
-      <span id="soundIcon" aria-hidden="true">🔊</span>
-      <span id="soundLabel">เสียงเปิด</span>
-    </button>
+    <button type="button" class="btn-back-menu hidden" id="backMenuBtn" onclick="goMenu()">← เปลี่ยนโหมด</button>
+    <button type="button" class="btn-sound" id="soundBtn" aria-pressed="true">🔊 เสียงเปิด</button>
   </div>
 
-  <!-- Premium Gradient Squircle SVG App Logo -->
   <div class="app-logo">
     <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true">
       <defs>
-        <linearGradient id="appLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#7c3aed"/>
-          <stop offset="52%" stop-color="#ec4899"/>
-          <stop offset="100%" stop-color="#fb923c"/>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff66a3"/>
+          <stop offset="50%" stop-color="#ff8e53"/>
+          <stop offset="100%" stop-color="#a855f7"/>
         </linearGradient>
-        <linearGradient id="appLogoGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
-        <filter id="plusShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4c1d95" flood-opacity="0.35"/>
-        </filter>
       </defs>
-      <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#appLogoGrad)"/>
-      <rect x="6" y="6" width="88" height="88" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>
-      <path d="M30 8h40c13 0 22 9 22 22v10C72 52 28 52 8 40V30C8 17 17 8 30 8z" fill="url(#appLogoGloss)"/>
-      <path d="M50 28v44M28 50h44" stroke="#ffffff" stroke-width="12" stroke-linecap="round" filter="url(#plusShadow)"/>
+      <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#bgGrad)"/>
+      <rect x="8" y="8" width="84" height="44" rx="22" fill="url(#gloss)"/>
+      <path d="M50 28v44M28 50h44" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
     </svg>
   </div>
 
-  <div class="header-row">
+  <!-- หน้าเลือกโหมด -->
+  <div id="menuView" class="view-enter">
     <h2>เครื่องคิดเลขของม่อนสุดหล่อ</h2>
-  </div>
-
-  <!-- Threshold Setting -->
-  <div class="setting">
-    <label for="threshold">นับเป็นโรลเมื่อจำนวนถึง:</label>
-    <input type="number" id="threshold" value="80" onchange="calc()">
-  </div>
-
-  <!-- Stats Dashboard -->
-  <div class="stats">
-    <div class="stat-box full">
-      <div class="stat-label">ผลบวกรวมทั้งหมด</div>
-      <div class="stat-value" id="totalSum">0</div>
-    </div>
-    <div class="stat-box bag">
-      <div class="stat-label">จำนวนถุง</div>
-      <div class="stat-value" id="bagCount">0</div>
-    </div>
-    <div class="stat-box roll">
-      <div class="stat-label">จำนวนโรล</div>
-      <div class="stat-value" id="rollCount">0</div>
-    </div>
-    <div class="stat-box sub">
-      <span class="stat-label">จำนวนครั้งที่บวก</span>
-      <span class="stat-value" id="totalCount">0</span>
-    </div>
-    <div class="stat-box sub">
-      <span class="stat-label">ถึงเกณฑ์ (<span id="targetLabel">80</span>+)</span>
-      <span class="stat-value" id="passCount">0</span>
+    <p class="subtitle">เลือกโหมด</p>
+    <div class="menu-list">
+      <button type="button" class="menu-card" onclick="openMode('label')">
+        <span class="menu-title">นับป้าย</span>
+      </button>
+      <button type="button" class="menu-card bag-card" onclick="openMode('bag')">
+        <span class="menu-title">ปิดถุง</span>
+      </button>
+      <button type="button" class="menu-card saved-card" onclick="openSaved()">
+        <span class="menu-title">ข้อมูลที่บันทึก</span>
+      </button>
     </div>
   </div>
 
-  <!-- Numeric Display -->
-  <div class="display" id="screen">0</div>
+  <!-- หน้าเครื่องคิดเลข -->
+  <div id="calcView" class="hidden">
+    <h2>เครื่องคิดเลขของม่อนสุดหล่อ</h2>
+    <div class="badge-wrap">
+      <span class="mode-badge" id="modeBadge">เครื่องบวกสำหรับนับป้าย</span>
+    </div>
 
-  <!-- Keypad -->
-  <div class="keypad">
-    <button type="button" class="key" onclick="press('7')">7</button>
-    <button type="button" class="key" onclick="press('8')">8</button>
-    <button type="button" class="key" onclick="press('9')">9</button>
-    <button type="button" class="key" onclick="press('4')">4</button>
-    <button type="button" class="key" onclick="press('5')">5</button>
-    <button type="button" class="key" onclick="press('6')">6</button>
-    <button type="button" class="key" onclick="press('1')">1</button>
-    <button type="button" class="key" onclick="press('2')">2</button>
-    <button type="button" class="key" onclick="press('3')">3</button>
-    <button type="button" class="key k-clear" onclick="clr()">C</button>
-    <button type="button" class="key" onclick="press('0')">0</button>
-    <button type="button" class="key" onclick="press('.')">.</button>
-    <button type="button" class="key k-back" onclick="back()">←</button>
-    <button type="button" class="key k-add" onclick="add()">+ บวก</button>
+    <div class="setting">
+      <label for="threshold">นับเป็นโรลเมื่อจำนวนถึง:</label>
+      <input type="number" id="threshold" value="80">
+    </div>
+
+    <div class="stats">
+      <div class="stat-box full">
+        <div class="stat-label">ผลบวกรวมทั้งหมด</div>
+        <div class="stat-value" id="totalSum">0</div>
+      </div>
+      <div class="stat-box bag">
+        <div class="stat-label">จำนวนถุง</div>
+        <div class="stat-value" id="bagCount">0</div>
+      </div>
+      <div class="stat-box roll">
+        <div class="stat-label">จำนวนโรล</div>
+        <div class="stat-value" id="rollCount">0</div>
+      </div>
+      <div class="stats-sub-row">
+        <div class="stat-box sub compact">
+          <span class="stat-label">บวก</span>
+          <span class="stat-value" id="totalCount">0</span>
+        </div>
+        <div class="stat-box sub expr-box" id="exprBox">
+          <span class="expr-text empty" id="exprText">ยังไม่มีรายการ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="display" id="screen">0</div>
+
+    <div class="keypad">
+      <button type="button" class="key" onclick="press('7')">7</button>
+      <button type="button" class="key" onclick="press('8')">8</button>
+      <button type="button" class="key" onclick="press('9')">9</button>
+      <button type="button" class="key" onclick="press('4')">4</button>
+      <button type="button" class="key" onclick="press('5')">5</button>
+      <button type="button" class="key" onclick="press('6')">6</button>
+      <button type="button" class="key" onclick="press('1')">1</button>
+      <button type="button" class="key" onclick="press('2')">2</button>
+      <button type="button" class="key" onclick="press('3')">3</button>
+      <button type="button" class="key k-clear" onclick="clr()">C</button>
+      <button type="button" class="key" onclick="press('0')">0</button>
+      <button type="button" class="key" onclick="press('.')">.</button>
+      <button type="button" class="key k-back" onclick="back()">←</button>
+      <button type="button" class="key k-add" onclick="add()">+ บวก</button>
+    </div>
+
+    <div class="actions" id="calcActions">
+      <button type="button" class="btn-save" id="saveBtn" onclick="openSaveModal()">💾 บันทึก</button>
+      <button type="button" class="btn-undo" onclick="undo()">ย้อนกลับ</button>
+      <button type="button" class="btn-reset" onclick="resetAll()">รีเซ็ต</button>
+    </div>
+
+    <div class="lock-row">
+      <button type="button" class="btn-lock" id="lockScrollBtn" aria-pressed="false" onclick="toggleScrollLock()">🔓 ล็อกเลื่อน</button>
+    </div>
   </div>
 
-  <!-- Action Buttons -->
-  <div class="actions">
-    <button type="button" class="btn-undo" onclick="undo()">ย้อนกลับ (ลบตัวล่าสุด)</button>
-    <button type="button" class="btn-reset" onclick="resetAll()">รีเซ็ต (เริ่มนับใหม่)</button>
-  </div>
+  <!-- หน้าตารางข้อมูลที่บันทึก (17 ช่อง ช่องละ 4 ครั้ง) -->
+  <div id="savedView" class="hidden">
+    <h2>ข้อมูลที่บันทึก</h2>
+    <div class="badge-wrap">
+      <span class="mode-badge saved">ตาราง 17 ช่อง (เก็บได้ช่องละ 4 ครั้ง)</span>
+    </div>
 
-  <!-- History List -->
-  <div class="history" id="hist">รายการที่บวก: ยังไม่มีข้อมูล</div>
+    <div class="table-wrap" id="savedTableWrap">
+      <table class="slots-table">
+        <thead>
+          <tr>
+            <th>จุด</th>
+            <th>ข้อมูล (สูงสุด 4 ครั้ง)</th>
+            <th>โรล</th>
+            <th>ถุง</th>
+            <th>ผลรวม</th>
+            <th>ลบ</th>
+          </tr>
+        </thead>
+        <tbody id="savedTbody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="text-align:right; padding-right:8px;">สรุปรวมทั้งหมด</td>
+            <td id="footRoll">0</td>
+            <td id="footBag">0</td>
+            <td id="footTotal">0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="saved-footer-actions">
+      <button type="button" class="btn-reset-all-slots" onclick="resetAllSlots()">รีเซ็ตข้อมูลทั้งหมด</button>
+    </div>
+  </div>
+</div>
+
+<!-- โมดอลเลือกช่องบันทึก (เฉพาะนับป้าย) -->
+<div id="saveModal" class="modal-backdrop hidden" onclick="closeSaveModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <p class="modal-title">เลือกช่องที่จะบันทึก</p>
+    <p class="modal-sub" id="saveModalSub">แต่ละช่องเก็บได้สูงสุด 4 ครั้ง</p>
+    <div class="slot-picker" id="slotPicker"></div>
+    <button type="button" class="modal-close" onclick="closeSaveModal()">ยกเลิก</button>
+  </div>
 </div>
 
 <script>
-  const nums = [];
-  let cur = "";
-  let lastSum = 0;
-  let lastBag = 0;
-  let lastRoll = 0;
-  let animId = null;
+const STORAGE_KEY_SLOTS = "monCalcSavedSlotsV5";
+const STORAGE_KEY_MODES = "monCalcModesV1";
+const SLOT_NAMES = [
+  "ศป.EMS", "ในพื้นที่ ศป.EMS", "ศป.นม.", "ศป.ขก",
+  "ศป.อบ.", "ศป.อด.", "ศป.อย", "ศป.ศช.",
+  "ศป.กบ", "ศป.ลพ.", "ศป.ดช.", "ศป.นว.",
+  "ศป.พล", "ศป.รบ.", "ศป.ชพ.", "ศป.ทส.",
+  "ศป.หญ."
+];
+const SLOT_COUNT = SLOT_NAMES.length;
+const MAX_ENTRIES_PER_SLOT = 4;
 
-  // Web Audio API setup for offline synthesized button sounds
-  const SOUND_STORAGE_KEY = "mon_calc_sound_enabled";
-  let audioCtx = null;
-  let soundEnabled = loadSoundPreference();
+const modeData = {
+  label: { name: "เครื่องบวกสำหรับนับป้าย", nums: [], cur: "", threshold: 80, lastSum: 0, lastBag: 0, lastRoll: 0 },
+  bag: { name: "เครื่องบวกสำหรับงานปิดถุง", nums: [], cur: "", threshold: 80, lastSum: 0, lastBag: 0, lastRoll: 0 }
+};
 
-  function loadSoundPreference() {
-    try {
-      const saved = window.localStorage.getItem(SOUND_STORAGE_KEY);
-      if (saved === null) return true;
-      return saved === "true";
-    } catch (err) {
-      return true;
+let savedSlots = Array.from({ length: SLOT_COUNT }, () => []);
+let currentMode = "label";
+let scrollLocked = false;
+let lastTouchY = 0;
+let lastTouchX = 0;
+
+function computeStats(mode, nums, threshold) {
+  const th = Number.isNaN(parseFloat(threshold)) ? 0 : parseFloat(threshold);
+  let sum = 0;
+  let pass = 0;
+  let bag = 0;
+
+  for (let i = 0; i < nums.length; i++) {
+    const val = nums[i];
+    sum += val;
+    if (val >= th) {
+      pass++;
+    } else if (mode === "bag") {
+      if (val > 1) bag++;
+    } else {
+      bag++;
     }
   }
+  return { sum, pass, roll: pass, bag, count: nums.length, threshold: th };
+}
 
-  function saveSoundPreference(enabled) {
-    try {
-      window.localStorage.setItem(SOUND_STORAGE_KEY, String(enabled));
-    } catch (err) {
-      // Ignore storage errors in restricted/private browsing modes
+function loadStorage() {
+  try {
+    const rawSlots = JSON.parse(localStorage.getItem(STORAGE_KEY_SLOTS) || "null");
+    if (Array.isArray(rawSlots) && rawSlots.length === SLOT_COUNT) {
+      savedSlots = rawSlots.map((slot) => (Array.isArray(slot) ? slot.slice(0, MAX_ENTRIES_PER_SLOT) : []));
     }
-  }
+  } catch (e) {}
 
-  function updateSoundUI() {
-    const btn = document.getElementById("soundToggle");
-    const icon = document.getElementById("soundIcon");
-    const label = document.getElementById("soundLabel");
-    if (!btn) return;
-    btn.classList.toggle("off", !soundEnabled);
-    btn.setAttribute("aria-pressed", String(soundEnabled));
-    btn.setAttribute("title", soundEnabled ? "คลิกเพื่อปิดเสียง" : "คลิกเพื่อเปิดเสียง");
-    if (icon) icon.textContent = soundEnabled ? "🔊" : "🔇";
-    if (label) label.textContent = soundEnabled ? "เสียงเปิด" : "ปิดเสียง";
-  }
-
-  function stopAudioContext() {
-    if (!audioCtx) return;
-    try {
-      if (audioCtx.state === "running") {
-        audioCtx.suspend().catch(() => {});
-      }
-    } catch (err) {
-      // Ignore suspend errors
+  try {
+    const rawModes = JSON.parse(localStorage.getItem(STORAGE_KEY_MODES) || "null");
+    if (rawModes) {
+      ["label", "bag"].forEach((m) => {
+        if (rawModes[m]) {
+          if (Array.isArray(rawModes[m].nums)) modeData[m].nums = rawModes[m].nums;
+          if (typeof rawModes[m].threshold === "number") modeData[m].threshold = rawModes[m].threshold;
+        }
+      });
     }
+  } catch (e) {}
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY_SLOTS, JSON.stringify(savedSlots));
+    localStorage.setItem(STORAGE_KEY_MODES, JSON.stringify({
+      label: { nums: modeData.label.nums, threshold: modeData.label.threshold },
+      bag: { nums: modeData.bag.nums, threshold: modeData.bag.threshold }
+    }));
+  } catch (e) {}
+}
+
+// เสียง Web Audio API
+let audioCtx = null;
+let soundEnabled = true;
+try {
+  if (localStorage.getItem("monCalcSound") === "0") soundEnabled = false;
+} catch (e) {}
+
+function getAudioCtx() {
+  if (!soundEnabled) return null;
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, duration = 0.06, type = "sine", vol = 0.08, delay = 0) {
+  if (!soundEnabled) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+  gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + duration);
+}
+function sfxClick() { playTone(560, 0.045, "sine", 0.06); }
+function sfxAdd() { playTone(523, 0.07, "sine", 0.08, 0); playTone(784, 0.1, "sine", 0.08, 0.055); }
+function sfxBack() { playTone(320, 0.055, "triangle", 0.06); }
+function sfxReset() { playTone(260, 0.08, "triangle", 0.07, 0); playTone(190, 0.12, "triangle", 0.07, 0.06); }
+
+function updateSoundBtn() {
+  const btn = document.getElementById("soundBtn");
+  btn.textContent = soundEnabled ? "🔊 เสียงเปิด" : "🔇 ปิดเสียง";
+  btn.classList.toggle("muted", !soundEnabled);
+  btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+}
+function toggleSound(e) {
+  if (e) e.stopPropagation();
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem("monCalcSound", soundEnabled ? "1" : "0"); } catch (err) {}
+  updateSoundBtn();
+  if (soundEnabled) sfxClick();
+}
+
+// ล็อกการเลื่อนหน้าจริง
+function findScrollableParent(target) {
+  let el = target;
+  while (el && el !== document.body && el !== document.documentElement) {
+    const style = window.getComputedStyle(el);
+    const canScrollX = (style.overflowX === "auto" || style.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1;
+    const canScrollY = (style.overflowY === "auto" || style.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 1;
+    if (canScrollX || canScrollY) return el;
+    el = el.parentElement;
+  }
+  return null;
+}
+
+function handleTouchStart(e) {
+  if (!scrollLocked || !e.touches || !e.touches.length) return;
+  lastTouchX = e.touches[0].clientX;
+  lastTouchY = e.touches[0].clientY;
+}
+
+function handleTouchMove(e) {
+  if (!scrollLocked || !e.touches || !e.touches.length) return;
+  const target = e.target;
+  if (target && target.closest && target.closest(".modal-backdrop:not(.hidden)")) return;
+
+  const dx = e.touches[0].clientX - lastTouchX;
+  const dy = e.touches[0].clientY - lastTouchY;
+  const scroller = findScrollableParent(target);
+
+  if (scroller) {
+    const style = window.getComputedStyle(scroller);
+    const canScrollX = (style.overflowX === "auto" || style.overflowX === "scroll") && scroller.scrollWidth > scroller.clientWidth + 1;
+    const canScrollY = (style.overflowY === "auto" || style.overflowY === "scroll") && scroller.scrollHeight > scroller.clientHeight + 1;
+    const inBoundsX = canScrollX && Math.abs(dx) > Math.abs(dy) &&
+      ((dx < 0 && scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1) || (dx > 0 && scroller.scrollLeft > 0));
+    const inBoundsY = canScrollY && Math.abs(dy) >= Math.abs(dx) &&
+      ((dy < 0 && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) || (dy > 0 && scroller.scrollTop > 0));
+    if (inBoundsX || inBoundsY) return;
   }
 
-  function toggleSound(event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
+  if (e.cancelable) e.preventDefault();
+}
+
+function handleWheel(e) {
+  if (!scrollLocked) return;
+  const target = e.target;
+  if (target && target.closest && target.closest(".modal-backdrop:not(.hidden)")) return;
+  const scroller = findScrollableParent(target);
+  if (scroller) {
+    const canScrollX = scroller.scrollWidth > scroller.clientWidth + 1 && Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    const canScrollY = scroller.scrollHeight > scroller.clientHeight + 1 && Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+    if (canScrollX || canScrollY) return;
+  }
+  if (e.cancelable) e.preventDefault();
+}
+
+function setScrollLock(locked) {
+  scrollLocked = locked;
+  const btn = document.getElementById("lockScrollBtn");
+  btn.textContent = locked ? "🔒 ล็อกอยู่" : "🔓 ล็อกเลื่อน";
+  btn.classList.toggle("locked", locked);
+  btn.setAttribute("aria-pressed", locked ? "true" : "false");
+}
+
+function toggleScrollLock() {
+  sfxClick();
+  setScrollLock(!scrollLocked);
+}
+
+// สลับหน้า
+function showView(id) {
+  ["menuView", "calcView", "savedView"].forEach((v) => {
+    const el = document.getElementById(v);
+    if (v === id) {
+      el.classList.remove("hidden", "view-enter");
+      void el.offsetWidth;
+      el.classList.add("view-enter");
+    } else {
+      el.classList.add("hidden");
     }
-    soundEnabled = !soundEnabled;
-    saveSoundPreference(soundEnabled);
-    updateSoundUI();
+  });
+  document.getElementById("backMenuBtn").classList.toggle("hidden", id === "menuView");
+  if (id !== "calcView" && scrollLocked) {
+    setScrollLock(false);
+  }
+}
 
-    if (!soundEnabled) {
-      stopAudioContext();
-      return;
+function openMode(mode) {
+  sfxClick();
+  currentMode = mode;
+  document.body.classList.toggle("theme-bag", mode === "bag");
+  const st = modeData[currentMode];
+  document.getElementById("modeBadge").textContent = st.name;
+  document.getElementById("threshold").value = st.threshold;
+
+  const isBag = mode === "bag";
+  document.getElementById("saveBtn").classList.toggle("hidden", isBag);
+  document.getElementById("calcActions").classList.toggle("no-save", isBag);
+
+  showView("calcView");
+  show(false);
+  calc(false, false);
+}
+
+function openSaved() {
+  sfxClick();
+  document.body.classList.remove("theme-bag");
+  renderSavedTable();
+  showView("savedView");
+}
+
+function goMenu() {
+  sfxBack();
+  if (!document.getElementById("calcView").classList.contains("hidden")) {
+    const st = modeData[currentMode];
+    const raw = parseFloat(document.getElementById("threshold").value);
+    st.threshold = Number.isNaN(raw) ? 0 : raw;
+    saveStorage();
+  }
+  document.body.classList.remove("theme-bag");
+  showView("menuView");
+}
+
+// แอนิเมชันและปุ่มกด
+function popEl(el, ms = 180) {
+  el.classList.remove("pop");
+  void el.offsetWidth;
+  el.classList.add("pop");
+  setTimeout(() => el.classList.remove("pop"), ms);
+}
+function glowDisplay() {
+  const s = document.getElementById("screen");
+  s.classList.remove("glow");
+  void s.offsetWidth;
+  s.classList.add("glow");
+  setTimeout(() => s.classList.remove("glow"), 260);
+}
+function show(animate = true) {
+  const st = modeData[currentMode];
+  const s = document.getElementById("screen");
+  s.textContent = st.cur === "" ? "0" : st.cur;
+  s.style.color = st.cur === "" ? "#adb5bd" : (currentMode === "bag" ? "#0c4a6e" : "#1f1b2e");
+  if (animate) popEl(s, 140);
+}
+function press(c) {
+  const st = modeData[currentMode];
+  if (c === "." && st.cur.includes(".")) return;
+  sfxClick();
+  st.cur = (st.cur === "0" && c !== ".") ? c : st.cur + c;
+  show();
+}
+function back() {
+  const st = modeData[currentMode];
+  if (!st.cur) return;
+  sfxBack();
+  st.cur = st.cur.slice(0, -1);
+  show();
+}
+function clr() {
+  const st = modeData[currentMode];
+  sfxBack();
+  st.cur = "";
+  show();
+}
+function add() {
+  const st = modeData[currentMode];
+  if (st.cur === "" || st.cur === ".") return;
+  const v = parseFloat(st.cur);
+  if (Number.isNaN(v)) return;
+  sfxAdd();
+  st.nums.push(v);
+  st.cur = "";
+  saveStorage();
+  show();
+  glowDisplay();
+  calc(true, true);
+}
+function undo() {
+  const st = modeData[currentMode];
+  if (!st.nums.length) return;
+  sfxBack();
+  st.nums.pop();
+  saveStorage();
+  calc(true, false);
+}
+function resetAll() {
+  const st = modeData[currentMode];
+  sfxReset();
+  st.nums.length = 0;
+  st.cur = "";
+  saveStorage();
+  show();
+  calc(true, false);
+}
+
+function renderExpression(nums, highlightLatest) {
+  const exprBox = document.getElementById("exprBox");
+  if (!nums.length) {
+    exprBox.innerHTML = `<span class="expr-text empty" id="exprText">ยังไม่มีรายการ</span>`;
+    return;
+  }
+
+  const stream = document.createElement("span");
+  stream.className = "expr-stream";
+
+  nums.forEach((n, idx) => {
+    if (idx > 0) {
+      const op = document.createElement("span");
+      op.className = "expr-op";
+      op.textContent = "+";
+      stream.appendChild(op);
     }
-    const ctx = getAudioCtx();
-    if (ctx) {
-      playTone(660, 0.08, "sine", 0.045, 0);
+    const item = document.createElement("span");
+    const isLatest = highlightLatest && idx === nums.length - 1;
+    item.className = "expr-item" + (isLatest ? " latest" : "");
+    item.textContent = String(n);
+    stream.appendChild(item);
+  });
+
+  exprBox.innerHTML = "";
+  exprBox.appendChild(stream);
+
+  requestAnimationFrame(() => {
+    exprBox.scrollLeft = exprBox.scrollWidth;
+  });
+}
+
+function calc(animate = true, highlightLatest = false) {
+  const st = modeData[currentMode];
+  const rawThreshold = parseFloat(document.getElementById("threshold").value);
+  const threshold = Number.isNaN(rawThreshold) ? 0 : rawThreshold;
+  st.threshold = threshold;
+
+  const { sum, roll, bag } = computeStats(currentMode, st.nums, threshold);
+
+  const bagEl = document.getElementById("bagCount");
+  const rollEl = document.getElementById("rollCount");
+  if (animate && bag !== st.lastBag) popEl(bagEl, 220);
+  if (animate && roll !== st.lastRoll) popEl(rollEl, 220);
+  st.lastBag = bag;
+  st.lastRoll = roll;
+
+  bagEl.textContent = bag;
+  rollEl.textContent = roll;
+  document.getElementById("totalCount").textContent = st.nums.length;
+
+  renderExpression(st.nums, highlightLatest);
+
+  const totalEl = document.getElementById("totalSum");
+  totalEl.textContent = sum.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  st.lastSum = sum;
+
+  if (animate) {
+    totalEl.classList.remove("slide-down");
+    void totalEl.offsetWidth;
+    totalEl.classList.add("slide-down");
+  }
+}
+
+// บันทึกลงช่อง (เฉพาะโหมดนับป้าย)
+function openSaveModal() {
+  if (currentMode === "bag") return;
+  const st = modeData[currentMode];
+  if (!st.nums.length) {
+    alert("ยังไม่มีรายการที่บวกให้บันทึกครับ");
+    return;
+  }
+  sfxClick();
+  const stats = computeStats(currentMode, st.nums, st.threshold);
+  document.getElementById("saveModalSub").textContent =
+    `${st.name} • รวม ${stats.sum.toLocaleString()} | โรล ${stats.roll} | ถุง ${stats.bag} (ช่องละสูงสุด 4 ครั้ง)`;
+
+  const picker = document.getElementById("slotPicker");
+  picker.innerHTML = "";
+
+  for (let i = 0; i < SLOT_COUNT; i++) {
+    const entries = savedSlots[i];
+    const count = entries.length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slot-pick-btn" + (count >= MAX_ENTRIES_PER_SLOT ? " full" : (count > 0 ? " partial" : ""));
+    const info = count === 0 ? "ว่าง (0/4)" : (count >= MAX_ENTRIES_PER_SLOT ? "เต็ม (4/4)" : `มี ${count}/4`);
+    btn.innerHTML = `<div class="slot-pick-num">${SLOT_NAMES[i]}</div><div class="slot-pick-info">${info}</div>`;
+    btn.onclick = () => saveToSlot(i);
+    picker.appendChild(btn);
+  }
+
+  document.getElementById("saveModal").classList.remove("hidden");
+}
+
+function closeSaveModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById("saveModal").classList.add("hidden");
+}
+
+function saveToSlot(index) {
+  const entries = savedSlots[index];
+  if (entries.length >= MAX_ENTRIES_PER_SLOT) {
+    alert(`ช่อง ${SLOT_NAMES[index]} เต็มแล้ว (4/4 ครั้ง) กรุณาเลือกช่องอื่น หรือลบข้อมูลในหน้าข้อมูลที่บันทึกก่อนครับ`);
+    return;
+  }
+  const st = modeData[currentMode];
+  const rawThreshold = parseFloat(document.getElementById("threshold").value);
+  const threshold = Number.isNaN(rawThreshold) ? 0 : rawThreshold;
+  const stats = computeStats(currentMode, st.nums, threshold);
+
+  entries.push({
+    mode: currentMode,
+    nums: [...st.nums],
+    threshold,
+    roll: stats.roll,
+    bag: stats.bag,
+    sum: stats.sum
+  });
+
+  saveStorage();
+  sfxAdd();
+  document.getElementById("saveModal").classList.add("hidden");
+  alert(`บันทึกลง ${SLOT_NAMES[index]} (ครั้งที่ ${entries.length}/4) เรียบร้อยแล้วครับ`);
+}
+
+// ตาราง 17 ช่อง ช่องละ 4 ครั้ง
+function renderSavedTable() {
+  const tbody = document.getElementById("savedTbody");
+  tbody.innerHTML = "";
+
+  let allRoll = 0;
+  let allBag = 0;
+  let allSum = 0;
+
+  for (let i = 0; i < SLOT_COUNT; i++) {
+    const labelName = SLOT_NAMES[i];
+    const entries = savedSlots[i];
+    const tr = document.createElement("tr");
+
+    if (!entries.length) {
+      tr.className = "empty-row";
+      tr.innerHTML = `
+        <td><strong>${labelName}</strong></td>
+        <td>ว่าง (0/4)</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>-</td>
+      `;
+    } else {
+      let slotRoll = 0;
+      let slotBag = 0;
+      let slotSum = 0;
+      const pillsHtml = entries.map((entry, idx) => {
+        const stats = computeStats(entry.mode, entry.nums, entry.threshold);
+        slotRoll += stats.roll;
+        slotBag += stats.bag;
+        slotSum += stats.sum;
+        return `<span class="entry-pill"><strong>#${idx + 1}</strong> ร:${stats.roll} ถ:${stats.bag} ร:${stats.sum.toLocaleString(undefined, { maximumFractionDigits: 2 })} <button type="button" class="entry-del" title="ลบครั้งที่ ${idx + 1}" onclick="deleteEntry(${i}, ${idx})">×</button></span>`;
+      }).join("");
+
+      allRoll += slotRoll;
+      allBag += slotBag;
+      allSum += slotSum;
+
+      tr.innerHTML = `
+        <td><strong>${labelName}</strong><div style="font-size:9px;color:#64748b;">(${entries.length}/4)</div></td>
+        <td><div class="entries-cell">${pillsHtml}</div></td>
+        <td><strong>${slotRoll}</strong></td>
+        <td><strong>${slotBag}</strong></td>
+        <td><strong>${slotSum.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong></td>
+        <td><button type="button" class="btn-del" onclick="deleteSlot(${i})">ลบ</button></td>
+      `;
     }
+    tbody.appendChild(tr);
   }
 
-  function getAudioCtx() {
-    if (!soundEnabled) return null;
-    if (!audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (AudioContext) audioCtx = new AudioContext();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
+  document.getElementById("footRoll").textContent = allRoll.toLocaleString();
+  document.getElementById("footBag").textContent = allBag.toLocaleString();
+  document.getElementById("footTotal").textContent = allSum.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+
+function deleteEntry(slotIndex, entryIndex) {
+  const entries = savedSlots[slotIndex];
+  if (!entries || !entries[entryIndex]) return;
+  if (!confirm(`ต้องการลบข้อมูลครั้งที่ ${entryIndex + 1} ใน ${SLOT_NAMES[slotIndex]} ใช่ไหม?`)) return;
+  sfxReset();
+  entries.splice(entryIndex, 1);
+  saveStorage();
+  renderSavedTable();
+}
+
+function deleteSlot(index) {
+  if (!savedSlots[index].length) return;
+  if (!confirm(`ต้องการลบข้อมูลทั้งหมดใน ${SLOT_NAMES[index]} ใช่ไหม?`)) return;
+  sfxReset();
+  savedSlots[index] = [];
+  saveStorage();
+  renderSavedTable();
+}
+
+function resetAllSlots() {
+  const hasAny = savedSlots.some((entries) => entries.length > 0);
+  if (!hasAny) {
+    alert("ยังไม่มีข้อมูลที่บันทึกให้ลบครับ");
+    return;
   }
+  if (!confirm("ยืนยันอีกครั้ง: ต้องการลบข้อมูลที่บันทึกทั้งหมดทั้ง 17 ช่องใช่ไหม?")) return;
+  sfxReset();
+  savedSlots = Array.from({ length: SLOT_COUNT }, () => []);
+  saveStorage();
+  renderSavedTable();
+}
 
-  function playTone(freq, duration, type = "sine", volume = 0.06, delay = 0) {
-    if (!soundEnabled) return;
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.014);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.025);
-  }
-
-  function playClick() {
-    if (!soundEnabled) return;
-    playTone(760, 0.05, "sine", 0.04);
-  }
-
-  function playAdd() {
-    if (!soundEnabled) return;
-    playTone(523.25, 0.09, "sine", 0.055, 0);
-    playTone(659.25, 0.16, "sine", 0.055, 0.055);
-  }
-
-  function playClear() {
-    if (!soundEnabled) return;
-    playTone(290, 0.065, "triangle", 0.045);
-  }
-
-  function playReset() {
-    if (!soundEnabled) return;
-    playTone(260, 0.085, "triangle", 0.05, 0);
-    playTone(195, 0.13, "triangle", 0.045, 0.075);
-  }
-
-  function playSound(kind) {
-    if (!soundEnabled) return;
-    if (kind === "key") {
-      playClick();
-    } else if (kind === "add") {
-      playAdd();
-    } else if (kind === "back") {
-      playClear();
-    } else if (kind === "reset") {
-      playReset();
-    }
-  }
-
-  (function initSoundControl() {
-    const soundBtn = document.getElementById("soundToggle");
-    if (soundBtn) {
-      soundBtn.addEventListener("click", toggleSound, { passive: false });
-      soundBtn.addEventListener("touchend", function (e) {
-        e.preventDefault();
-        toggleSound(e);
-      }, { passive: false });
-    }
-    updateSoundUI();
-  })();
-
-  // Minimal premium animation helpers
-  function popEl(el, ms = 180) {
-    if (!el) return;
-    el.classList.remove("pop");
-    void el.offsetWidth;
-    el.classList.add("pop");
-    setTimeout(() => el.classList.remove("pop"), ms);
-  }
-
-  function bumpStat(el) {
-    if (!el) return;
-    el.classList.remove("bump");
-    void el.offsetWidth;
-    el.classList.add("bump");
-    const box = el.closest(".stat-box");
-    if (box) {
-      box.classList.add("elevate");
-      setTimeout(() => box.classList.remove("elevate"), 320);
-    }
-    setTimeout(() => el.classList.remove("bump"), 340);
-  }
-
-  function glowDisplay() {
-    const s = document.getElementById("screen");
-    if (!s) return;
-    s.classList.remove("added-glow");
-    void s.offsetWidth;
-    s.classList.add("added-glow");
-    setTimeout(() => s.classList.remove("added-glow"), 560);
-  }
-
-  function show() {
-    const s = document.getElementById("screen");
-    if (!s) return;
-    s.textContent = cur === "" ? "0" : cur;
-    s.style.color = cur === "" ? "#adb5bd" : "#111";
-    popEl(s, 140);
-  }
-
-  function press(c) {
-    if (c === "." && cur.includes(".")) return;
-    cur = (cur === "0" && c !== ".") ? c : cur + c;
-    playSound("key");
-    show();
-  }
-
-  function back() {
-    if (!cur.length) return;
-    cur = cur.slice(0, -1);
-    playSound("back");
-    show();
-  }
-
-  function clr() {
-    cur = "";
-    playSound("back");
-    show();
-  }
-
-  function add() {
-    if (cur === "" || cur === ".") return;
-    const v = parseFloat(cur);
-    if (Number.isNaN(v)) return;
-    nums.push(v);
-    cur = "";
-    playSound("add");
-    show();
-    glowDisplay();
-    calc();
-  }
-
-  function undo() {
-    if (nums.length) {
-      nums.pop();
-      playSound("back");
-      calc();
-    }
-  }
-
-  function resetAll() {
-    playSound("reset");
-    nums.length = 0;
-    cur = "";
-    show();
-    calc();
-  }
-
-  // Calculate totals, animate counters, and update history
-  function calc() {
-    const rawThreshold = parseFloat(document.getElementById("threshold").value);
-    const threshold = Number.isNaN(rawThreshold) ? 0 : rawThreshold;
-    document.getElementById("targetLabel").textContent = threshold;
-
-    let sum = 0;
-    let pass = 0;
-    for (let i = 0; i < nums.length; i++) {
-      sum += nums[i];
-      if (nums[i] >= threshold) pass++;
-    }
-
-    const bag = nums.length - pass;
-    const roll = pass;
-
-    const bagEl = document.getElementById("bagCount");
-    const rollEl = document.getElementById("rollCount");
-    if (bag !== lastBag) bumpStat(bagEl);
-    if (roll !== lastRoll) bumpStat(rollEl);
-    lastBag = bag;
-    lastRoll = roll;
-
-    bagEl.textContent = bag;
-    rollEl.textContent = roll;
-    document.getElementById("totalCount").textContent = nums.length;
-    document.getElementById("passCount").textContent = pass;
-    document.getElementById("hist").textContent = nums.length
-      ? "รายการที่บวก: " + nums.join(" , ")
-      : "รายการที่บวก: ยังไม่มีข้อมูล";
-
-    // Smooth counting animation for total sum with cancellation support
-    const totalEl = document.getElementById("totalSum");
-    const startSum = lastSum;
-    const t0 = performance.now();
-    if (animId) cancelAnimationFrame(animId);
-
-    function step(t) {
-      const p = Math.min((t - t0) / 380, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = startSum + (sum - startSum) * eased;
-      totalEl.textContent = val.toLocaleString(undefined, { maximumFractionDigits: 2 });
-      if (p < 1) {
-        animId = requestAnimationFrame(step);
-      } else {
-        lastSum = sum;
-        totalEl.textContent = sum.toLocaleString(undefined, { maximumFractionDigits: 2 });
-      }
-    }
-    animId = requestAnimationFrame(step);
-  }
-
-  // Ensure initial display and keypad listeners are wired cleanly after DOM is ready
-  function initCalculator() {
-    show();
-    calc();
-    const thresholdInput = document.getElementById("threshold");
-    if (thresholdInput) {
-      thresholdInput.addEventListener("input", calc);
-      thresholdInput.addEventListener("change", calc);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCalculator, { once: true });
-  } else {
-    initCalculator();
-  }
+document.addEventListener("DOMContentLoaded", () => {
+  loadStorage();
+  updateSoundBtn();
+  document.getElementById("soundBtn").addEventListener("click", toggleSound);
+  document.addEventListener("touchstart", handleTouchStart, { passive: true });
+  document.addEventListener("touchmove", handleTouchMove, { passive: false });
+  document.addEventListener("wheel", handleWheel, { passive: false });
+  const thInput = document.getElementById("threshold");
+  thInput.addEventListener("input", () => {
+    calc(false, false);
+    saveStorage();
+  });
+  thInput.addEventListener("change", () => {
+    calc(false, false);
+    saveStorage();
+  });
+});
 </script>
 </body>
 </html>
